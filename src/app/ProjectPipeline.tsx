@@ -197,23 +197,27 @@ const ProjectPipeline = () => {
   };
 
   const handleStageClick = (stage) => {
-    // Special handling for Bottom Up Estimation stage
-    if (stage.id === '4.3') {
-      navigate(`/estimation-method-selection/${projectId}`);
-    } else if (stage.id === '5.3') {
-      // Special handling for Estimation Sign-off stage
-      navigate(`/estimation-signoff/${projectId}`);
-    } else if (stage.id === '7.3') {
-      // Special handling for Remediation stage
-      navigate(`/remediation-screen/${projectId}`);
-    } else if (stage.id === '3.1') {
-      // Special handling for Initiation and Scoping stage
-      navigate(`/initiation-screen/${projectId}`);
-    } else if (stage.id === '7.2') {
-      // Special handling for Re-Analysis stage
-      navigate(`/re-analysis-screen/${projectId}`);
+    const routes: Record<string, string> = {
+      '3.1': `/initiation-screen/${projectId}`,
+      '4.2': `/stage/scope-signoff/${projectId}`,
+      '4.3': `/estimation-method-selection/${projectId}`,
+      '5.3': `/estimation-signoff/${projectId}`,
+      '6.1': `/stage/finance-approval/${projectId}`,
+      '7.1': `/stage/initiation/${projectId}`,
+      '7.2': `/re-analysis-screen/${projectId}`,
+      '7.3': `/remediation-screen/${projectId}`,
+      '8.1': `/stage/dev-deployment/${projectId}`,
+      '8.2': `/stage/qa-deployment/${projectId}`,
+      '8.3': `/stage/regression-testing/${projectId}`,
+      '8.4': `/stage/nft-testing/${projectId}`,
+      '9.2': `/stage/pre-prod/${projectId}`,
+      '10.2': `/stage/checks/${projectId}`,
+      '11.0': `/stage/go-live/${projectId}`,
+    };
+    const route = routes[stage.id];
+    if (route) {
+      navigate(route);
     } else {
-      // Navigate to stage details for all other stages
       navigate(`/stage-details/${projectId}/${stage.id}`);
     }
   };
@@ -602,9 +606,47 @@ const ProjectPipeline = () => {
                 </p>
               </div>
               <span className="text-xs text-white/40">{stage.percentage}%</span>
-              <span className="text-xs text-orange-400">→ View</span>
+              <span className="text-xs text-orange-400 flex items-center gap-1">→ Open</span>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Orchestration Panel */}
+      <div className="max-w-4xl mx-auto mb-6">
+        <div className="bg-gradient-to-br from-cyan-500/10 to-blue-500/10 border border-cyan-500/30 rounded-2xl p-5">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl shadow-lg shadow-cyan-500/30">
+                ⚡
+              </div>
+              <div>
+                <h4 className="font-bold text-cyan-400">AI Orchestration Engine</h4>
+                <p className="text-xs text-white/50">LangChain/LangGraph powered — Scan · Plan · Apply · Validate</p>
+              </div>
+            </div>
+            <button
+              onClick={() => navigate(`/orchestration-setup/${projectId}`)}
+              className="px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 rounded-xl text-sm font-bold shadow-lg shadow-cyan-500/30 transition-all hover:scale-105"
+            >
+              Launch Orchestration
+            </button>
+          </div>
+          <div className="grid grid-cols-4 gap-3">
+            {[
+              { label: 'Workflow Timeline', sub: 'Track all phases', path: `/workflow-timeline/${projectId}`, icon: '📈' },
+              { label: 'Audit Log', sub: 'Execution history', path: `/audit-log/${projectId}`, icon: '📋' },
+              { label: 'Diff Viewer', sub: 'Code changes', path: `/diff-viewer/${projectId}`, icon: '🔀' },
+              { label: 'Artifacts', sub: 'Download reports', path: `/artifacts/${projectId}`, icon: '📦' },
+            ].map(item => (
+              <button key={item.label} onClick={() => navigate(item.path)}
+                className="p-3 bg-black/30 hover:bg-black/50 border border-white/10 hover:border-cyan-500/30 rounded-xl text-left transition-all">
+                <div className="text-xl mb-1">{item.icon}</div>
+                <p className="text-sm font-semibold">{item.label}</p>
+                <p className="text-xs text-white/40 mt-0.5">{item.sub}</p>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

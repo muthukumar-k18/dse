@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createHashRouter } from "react-router";
 import LandingPage from "./LandingPage";
 import LandingPagePreview from "./LandingPagePreview";
 import BusinessUserLanding from "./BusinessUser/Landingpage";
@@ -32,9 +32,24 @@ import CreateNewPattern from "./CreateNewPattern";
 import ManageLegos from "./ManageLegos";
 import CreatePipeline from "./CreatePipeline";
 import AgenticConversation from "./AgenticConversation";
+import ScopeSignoff from "./stages/ScopeSignoff";
+import FinanceApproval from "./stages/FinanceApproval";
+import InitiationStage from "./stages/InitiationStage";
+import DevDeployment from "./stages/DevDeployment";
+import QADeployment from "./stages/QADeployment";
+import RegressionTesting from "./stages/RegressionTesting";
+import NFTTesting from "./stages/NFTTesting";
+import PreProd from "./stages/PreProd";
+import Checks from "./stages/Checks";
+import GoLive from "./stages/GoLive";
+import OrchestrationSetup from "./OrchestrationSetup";
+import WorkflowTimeline from "./WorkflowTimeline";
+import AuditLog from "./AuditLog";
+import DiffViewer from "./DiffViewer";
+import Artifacts from "./Artifacts";
 import ErrorBoundary from "./ErrorBoundary";
 
-export const router = createBrowserRouter([
+export const router = createHashRouter([
   {
     path: "/",
     element: <LandingPage />,
@@ -208,6 +223,46 @@ export const router = createBrowserRouter([
   {
     path: "/agentic-conversation/:projectId",
     element: <AgenticConversation />,
+    errorElement: <ErrorBoundary />,
+  },
+  { path: "/stage/scope-signoff/:projectId", element: <ScopeSignoff />, errorElement: <ErrorBoundary /> },
+  { path: "/stage/finance-approval/:projectId", element: <FinanceApproval />, errorElement: <ErrorBoundary /> },
+  { path: "/stage/initiation/:projectId", element: <InitiationStage />, errorElement: <ErrorBoundary /> },
+  { path: "/stage/dev-deployment/:projectId", element: <DevDeployment />, errorElement: <ErrorBoundary /> },
+  { path: "/stage/qa-deployment/:projectId", element: <QADeployment />, errorElement: <ErrorBoundary /> },
+  { path: "/stage/regression-testing/:projectId", element: <RegressionTesting />, errorElement: <ErrorBoundary /> },
+  { path: "/stage/nft-testing/:projectId", element: <NFTTesting />, errorElement: <ErrorBoundary /> },
+  { path: "/stage/pre-prod/:projectId", element: <PreProd />, errorElement: <ErrorBoundary /> },
+  { path: "/stage/checks/:projectId", element: <Checks />, errorElement: <ErrorBoundary /> },
+  { path: "/stage/go-live/:projectId", element: <GoLive />, errorElement: <ErrorBoundary /> },
+  {
+    path: "/orchestration-setup/:projectId",
+    element: <OrchestrationSetup />,
+    errorElement: <ErrorBoundary />,
+  },
+  {
+    path: "/orchestration-setup",
+    element: <OrchestrationSetup />,
+    errorElement: <ErrorBoundary />,
+  },
+  {
+    path: "/workflow-timeline/:projectId",
+    element: <WorkflowTimeline />,
+    errorElement: <ErrorBoundary />,
+  },
+  {
+    path: "/audit-log/:projectId",
+    element: <AuditLog />,
+    errorElement: <ErrorBoundary />,
+  },
+  {
+    path: "/diff-viewer/:projectId",
+    element: <DiffViewer />,
+    errorElement: <ErrorBoundary />,
+  },
+  {
+    path: "/artifacts/:projectId",
+    element: <Artifacts />,
     errorElement: <ErrorBoundary />,
   },
   {
